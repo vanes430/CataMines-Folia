@@ -2,6 +2,7 @@ package me.catalysmrl.catamines;
 
 import me.catalysmrl.catamines.command.CommandManager;
 import me.catalysmrl.catamines.listeners.BlockListeners;
+import me.catalysmrl.catamines.listeners.GuiListener;
 import me.catalysmrl.catamines.managers.MineManager;
 import me.catalysmrl.catamines.utils.helper.CompatibilityProvider;
 import me.catalysmrl.catamines.utils.message.LocaleBootstrap;
@@ -104,6 +105,7 @@ public final class CataMines extends JavaPlugin {
         getLogger().info("Registering listeners");
         PluginManager pm = getServer().getPluginManager();
         pm.registerEvents(new BlockListeners(mineManager), this);
+        pm.registerEvents(new GuiListener(), this);
         pm.registerEvents(new me.catalysmrl.catamines.mine.rewards.listeners.RewardListener(this), this);
     }
 

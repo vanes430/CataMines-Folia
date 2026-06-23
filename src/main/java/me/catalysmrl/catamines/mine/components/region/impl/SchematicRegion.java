@@ -30,6 +30,14 @@ public class SchematicRegion extends AbstractCataMineRegion implements Cloneable
         define(schematicName, world, location);
     }
 
+    public World getWorld() {
+        return world;
+    }
+
+    public BlockVector3 getLocation() {
+        return location;
+    }
+
     public void define(String schematicName, World world, BlockVector3 location) {
         this.schematicName = schematicName;
         this.world = world;

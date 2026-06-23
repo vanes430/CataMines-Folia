@@ -39,6 +39,10 @@ public class SelectionRegion extends AbstractCataMineRegion implements Cloneable
         this.region = region;
     }
 
+    public Region getRegion() {
+        return region;
+    }
+
     @Override
     public void fill() {
         getCompositionManager().getUpcoming().ifPresent(composition -> {

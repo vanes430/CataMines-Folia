@@ -11,7 +11,7 @@ public abstract class BlockApplicator {
     private static final long MAX_BLOCK_UPDATES_PER_TICK = 5_000_000L;
 
     protected JavaPlugin plugin;
-    protected Deque<CataMineRegion> resetQueue = new ArrayDeque<>();
+    protected final Deque<CataMineRegion> resetQueue = new ArrayDeque<>();
 
     public BlockApplicator(JavaPlugin plugin) {
         this.plugin = plugin;
@@ -22,16 +22,28 @@ public abstract class BlockApplicator {
     public abstract void cancel();
 
     public void queueForReset(CataMineRegion region) {
-        resetQueue.offer(region);
+        synchronized (resetQueue) {
+            resetQueue.offer(region);
+        }
+    }
+
+    protected void fillRegion(CataMineRegion region) {
+        region.fill();
     }
 
     protected void handleQueue() {
         long blockUpdates = 0L;
 
-        while (!resetQueue.isEmpty()) {
-            CataMineRegion region = resetQueue.pop();
+        while (true) {
+            CataMineRegion region;
+            synchronized (resetQueue) {
+                if (resetQueue.isEmpty()) {
+                    break;
+                }
+                region = resetQueue.pop();
+            }
             blockUpdates += region.getVolume();
-            region.fill();
+            fillRegion(region);
 
             if (blockUpdates > MAX_BLOCK_UPDATES_PER_TICK) break;
         }

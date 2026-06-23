@@ -16,7 +16,7 @@ import org.bukkit.configuration.file.FileConfiguration;
 import org.bukkit.configuration.file.YamlConfiguration;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
-import org.bukkit.scheduler.BukkitTask;
+import io.papermc.paper.threadedregions.scheduler.ScheduledTask;
 
 import java.io.IOException;
 import java.nio.file.FileAlreadyExistsException;
@@ -36,7 +36,7 @@ public class MineManager {
     private final Path schematicsPath;
 
     private final CataMines plugin;
-    private BukkitTask minesTask;
+    private ScheduledTask minesTask;
     private BlockApplicator blockApplicator;
 
     private final List<CataMine> mines = new ArrayList<>();
@@ -53,7 +53,7 @@ public class MineManager {
             plugin.getLogger().severe(e.getMessage());
             return;
         }
-        Bukkit.getScheduler().runTaskLater(plugin, () -> loadMinesFromFolder(minesPath), 2L);
+        Bukkit.getGlobalRegionScheduler().runDelayed(plugin, task -> loadMinesFromFolder(minesPath), 2L);
         start();
     }
 
@@ -119,13 +119,13 @@ public class MineManager {
             minesTask.cancel();
         }
 
-        this.minesTask = Bukkit.getScheduler().runTaskTimer(plugin, () -> {
+        this.minesTask = Bukkit.getGlobalRegionScheduler().runAtFixedRate(plugin, task -> {
 
             for (CataMine cataMine : mines) {
                 cataMine.tick();
             }
 
-        }, 0L, 20L);
+        }, 1L, 20L);
     }
 
     /**

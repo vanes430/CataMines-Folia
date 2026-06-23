@@ -16,6 +16,7 @@ public class MineFlags implements SectionSerializable, Cloneable {
     private Boolean teleportPlayers;
     private Location teleportLocation;
     private Location resetTeleportLocation;
+    private Double rewardChance;
 
     public MineFlags() {
     }
@@ -40,6 +41,8 @@ public class MineFlags implements SectionSerializable, Cloneable {
             return (T) teleportLocation;
         if (flag.getName().equals("reset-teleport-location"))
             return (T) resetTeleportLocation;
+        if (flag.getName().equals("reward-chance"))
+            return (T) rewardChance;
         return null;
     }
 
@@ -62,6 +65,8 @@ public class MineFlags implements SectionSerializable, Cloneable {
             this.teleportLocation = (Location) value;
         if (flag.getName().equals("reset-teleport-location"))
             this.resetTeleportLocation = (Location) value;
+        if (flag.getName().equals("reward-chance"))
+            this.rewardChance = (Double) value;
     }
 
     @Override
@@ -84,6 +89,8 @@ public class MineFlags implements SectionSerializable, Cloneable {
             section.set("teleport-location", teleportLocation);
         if (resetTeleportLocation != null)
             section.set("reset-teleport-location", resetTeleportLocation);
+        if (rewardChance != null)
+            section.set("reward-chance", rewardChance);
     }
 
     public static MineFlags deserialize(ConfigurationSection section) {
@@ -109,6 +116,8 @@ public class MineFlags implements SectionSerializable, Cloneable {
             flags.setTeleportLocation(section.getLocation("teleport-location"));
         if (section.contains("reset-teleport-location"))
             flags.setResetTeleportLocation(section.getLocation("reset-teleport-location"));
+        if (section.contains("reward-chance"))
+            flags.setRewardChance(section.getDouble("reward-chance"));
 
         return flags;
     }
@@ -161,6 +170,14 @@ public class MineFlags implements SectionSerializable, Cloneable {
         this.warnGlobal = warnGlobal;
     }
 
+    public Double getRewardChance() {
+        return rewardChance;
+    }
+
+    public void setRewardChance(Double rewardChance) {
+        this.rewardChance = rewardChance;
+    }
+
     public Integer getWarnSeconds() {
         return warnSeconds;
     }
@@ -197,6 +214,7 @@ public class MineFlags implements SectionSerializable, Cloneable {
         clone.teleportPlayers = this.teleportPlayers;
         clone.teleportLocation = this.teleportLocation != null ? this.teleportLocation.clone() : null;
         clone.resetTeleportLocation = this.resetTeleportLocation != null ? this.resetTeleportLocation.clone() : null;
+        clone.rewardChance = this.rewardChance;
         return clone;
     }
 }

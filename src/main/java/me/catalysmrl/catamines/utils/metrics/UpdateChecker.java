@@ -28,7 +28,7 @@ public class UpdateChecker implements Listener {
     }
 
     public void fetch() {
-        Bukkit.getScheduler().runTaskAsynchronously(plugin, () -> {
+        Bukkit.getAsyncScheduler().runNow(plugin, task -> {
             try (InputStream is = new URL("https://api.spigotmc.org/legacy/update.php?resource=" + RESOURCE_ID)
                     .openStream();
                     Scanner scanner = new Scanner(is)) {
@@ -52,7 +52,7 @@ public class UpdateChecker implements Listener {
                 return;
             }
 
-            Bukkit.getScheduler().runTask(plugin, () -> {
+            Bukkit.getGlobalRegionScheduler().run(plugin, t -> {
                 plugin.getLogger().info("A new version of CataMines is available (v" + spigotVersion + ") at:");
                 plugin.getLogger().info("https://www.spigotmc.org/resources/96457/");
                 Bukkit.getPluginManager().registerEvents(this, plugin);

@@ -15,6 +15,7 @@ public class Flag<T> {
     public static final Flag<Integer> WARN_SECONDS = new Flag<>("warn-seconds", Integer.class);
     public static final Flag<Integer> WARN_DISTANCE = new Flag<>("warn-distance", Integer.class);
     public static final Flag<Boolean> TELEPORT_PLAYERS = new Flag<>("teleport-players", Boolean.class);
+    public static final Flag<Double> REWARD_CHANCE = new Flag<>("reward-chance", Double.class);
 
     private final String name;
     private final Class<T> type;
@@ -61,6 +62,8 @@ public class Flag<T> {
             return WARN_DISTANCE;
         if (name.equalsIgnoreCase("teleport-players"))
             return TELEPORT_PLAYERS;
+        if (name.equalsIgnoreCase("reward-chance"))
+            return REWARD_CHANCE;
         return null;
     }
 
