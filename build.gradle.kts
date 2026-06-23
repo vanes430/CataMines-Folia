@@ -29,7 +29,7 @@ dependencies {
     implementation("net.kyori:adventure-nbt:4.17.0")
     implementation("net.kyori:adventure-text-serializer-gson:4.17.0")
 
-    implementation("org.bstats:bstats-bukkit:3.1.0")
+    /* implementation("org.bstats:bstats-bukkit:3.1.0") */
     compileOnly("me.clip:placeholderapi:2.11.6")
 }
 
@@ -58,7 +58,7 @@ tasks {
         archiveBaseName.set("catamines")
         archiveVersion.set(project.version.toString())
 
-        relocate("org.bstats", "me.catalysmrl.catamines.shaded.metrics")
+        /* relocate("org.bstats", "me.catalysmrl.catamines.shaded.metrics") */
 
         from(processResources) {
             include("plugin.yml")

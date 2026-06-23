@@ -9,9 +9,9 @@ import me.catalysmrl.catamines.utils.message.LocaleBootstrap;
 import me.catalysmrl.catamines.utils.placeholders.CataMinePlaceHolders;
 import me.catalysmrl.catamines.api.rewards.RewardManager;
 import me.catalysmrl.catamines.api.rewards.parser.RewardParser;
-import org.bstats.bukkit.Metrics;
+/* import org.bstats.bukkit.Metrics;
 import org.bstats.charts.SimplePie;
-import org.bstats.charts.SingleLineChart;
+import org.bstats.charts.SingleLineChart; */
 import org.bukkit.command.PluginCommand;
 import org.bukkit.plugin.PluginManager;
 import org.bukkit.plugin.java.JavaPlugin;
@@ -65,7 +65,7 @@ public final class CataMines extends JavaPlugin {
             new CataMinePlaceHolders(this).register();
         }
 
-        setupMetrics();
+        /* setupMetrics(); */
     }
 
     @Override
@@ -78,13 +78,13 @@ public final class CataMines extends JavaPlugin {
         mineManager = null;
     }
 
-    private void setupMetrics() {
+    /* private void setupMetrics() {
         final Metrics metrics = new Metrics(this, 12889);
         metrics.addCustomChart(new SimplePie("we_implementation",
                 () -> CompatibilityProvider.isFaweEnabled() ? "FastAsyncWorldEdit" : "WorldEdit"));
 
         metrics.addCustomChart(new SingleLineChart("mines", () -> mineManager.getMines().size()));
-    }
+    } */
 
     private void registerCommands() {
         commandManager = new CommandManager(this);
