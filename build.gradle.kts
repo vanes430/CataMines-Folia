@@ -21,7 +21,7 @@ repositories {
 }
 
 dependencies {
-    compileOnly("io.papermc.paper:paper-api:1.21.10-R0.1-SNAPSHOT")
+    compileOnly("io.papermc.paper:paper-api:1.21.11-R0.1-SNAPSHOT")
 
     implementation(platform("com.intellectualsites.bom:bom-newest:1.55")) // Ref: https://github.com/IntellectualSites/bom
     compileOnly("com.fastasyncworldedit:FastAsyncWorldEdit-Core")
@@ -75,5 +75,18 @@ tasks {
 
     build {
         dependsOn(shadowJar)
+    }
+
+    val deploy by registering(Copy::class) {
+        dependsOn("shadowJar")
+        from({ file("build/libs/catamines-${project.version}-all.jar") })
+
+        val volumesDir = file("/var/lib/pterodactyl/volumes")
+        val targetDir = volumesDir.listFiles()?.firstOrNull { it.isDirectory && it.name.startsWith("d64a444d") }
+        if (targetDir != null) {
+            into(file("${targetDir.absolutePath}/plugins"))
+        } else {
+            into("/var/lib/pterodactyl/volumes/d64a444d-cbe1-44eb-99f6-1aa116292bef/plugins")
+        }
     }
 }
