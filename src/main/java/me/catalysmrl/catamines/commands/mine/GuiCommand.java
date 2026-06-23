@@ -17,8 +17,12 @@ public class GuiCommand extends AbstractCommand {
 
     @Override
     public void execute(CataMines plugin, CommandSender sender, CommandContext ctx) throws CommandException {
-        Messages.sendPrefixed(sender, "&cGUI is currently disabled in this version.");
-        // TODO: Port menu system from legacy
+        if (!(sender instanceof org.bukkit.entity.Player)) {
+            Messages.sendPrefixed(sender, "&cOnly players can use this command.");
+            return;
+        }
+        org.bukkit.entity.Player player = (org.bukkit.entity.Player) sender;
+        new me.catalysmrl.catamines.gui.generic.MineListGui().open(player);
     }
 
     @Override
