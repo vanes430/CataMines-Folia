@@ -1,5 +1,5 @@
 # CataMines
-
+[![Build and Release](https://github.com/vanes430/CataMines-Folia/actions/workflows/build.yml/badge.svg)](https://github.com/vanes430/CataMines-Folia/actions/workflows/build.yml)
 A mines management plugin
 
 - Create mines
