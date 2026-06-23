@@ -12,6 +12,7 @@ out/
 # --- Gradle ---
 .gradle/
 build/
+gradle.properties
 !**/src/**/build/
 gradle-app.setting
 .gradletasknamecache
