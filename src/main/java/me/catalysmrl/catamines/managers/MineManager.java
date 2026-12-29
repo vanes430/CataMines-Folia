@@ -62,6 +62,11 @@ public class MineManager {
         initMineTask();
     }
 
+    public void reload() {
+        mines.clear();
+        loadMinesFromFolder(plugin.getDataFolder().toPath().resolve("mines"));
+    }
+
     public void shutDown() {
         blockApplicator.cancel();
         minesTask.cancel();

@@ -9,7 +9,7 @@ description = "Mines management plugin"
 
 java {
     toolchain {
-        languageVersion.set(JavaLanguageVersion.of(21))
+        languageVersion.set(JavaLanguageVersion.of(25))
     }
 }
 
@@ -41,7 +41,7 @@ tasks {
             expand(
                 "pluginName" to "CataMines",
                 "version" to project.version,
-                "description" to project.description,
+                "description" to (project.description ?: ""),
                 "main" to "me.catalysmrl.catamines.CataMines",
             )
         }
@@ -82,11 +82,11 @@ tasks {
         from({ file("build/libs/catamines-${project.version}-all.jar") })
 
         val volumesDir = file("/var/lib/pterodactyl/volumes")
-        val targetDir = volumesDir.listFiles()?.firstOrNull { it.isDirectory && it.name.startsWith("d64a444d") }
+        val targetDir = volumesDir.listFiles()?.firstOrNull { it.isDirectory && it.name.startsWith("9b3f36a9") }
         if (targetDir != null) {
             into(file("${targetDir.absolutePath}/plugins"))
         } else {
-            into("/var/lib/pterodactyl/volumes/d64a444d-cbe1-44eb-99f6-1aa116292bef/plugins")
+            into("/var/lib/pterodactyl/volumes/9b3f36a9-1f3c-4d12-9af1-bac5c37f3473/plugins")
         }
     }
 }

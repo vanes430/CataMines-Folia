@@ -18,7 +18,9 @@ public class ReloadCommand extends AbstractCommand {
     @Override
     public void execute(CataMines plugin, CommandSender sender, CommandContext ctx) throws CommandException {
         assertArgLength(ctx);
-        Messages.sendPrefixed(sender, "&cNot supported yet!");
+        plugin.reloadConfig();
+        plugin.getMineManager().reload();
+        Messages.sendPrefixed(sender, "&aConfig dan semua mine berhasil dimuat ulang!");
     }
 
     @Override
