@@ -18,6 +18,9 @@ public class ReloadCommand extends AbstractCommand {
     @Override
     public void execute(CataMines plugin, CommandSender sender, CommandContext ctx) throws CommandException {
         assertArgLength(ctx);
+        for (org.bukkit.entity.Player online : plugin.getServer().getOnlinePlayers()) {
+            online.closeInventory();
+        }
         plugin.reloadConfig();
         plugin.getMineManager().reload();
         Messages.sendPrefixed(sender, "&aConfig dan semua mine berhasil dimuat ulang!");

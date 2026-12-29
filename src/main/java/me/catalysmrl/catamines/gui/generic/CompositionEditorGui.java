@@ -55,7 +55,7 @@ public class CompositionEditorGui extends BaseGui {
                 break;
             }
 
-            String typeId = block.getBaseBlock().getBlockType().getId();
+            String typeId = block.getBaseBlock().getBlockType().id();
             String matName = typeId.replace("minecraft:", "").toUpperCase();
             Material material = Material.matchMaterial(matName);
             if (material == null) {

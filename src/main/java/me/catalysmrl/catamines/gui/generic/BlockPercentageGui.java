@@ -31,7 +31,7 @@ public class BlockPercentageGui extends BaseGui {
         this.composition = composition;
         this.block = block;
 
-        String typeId = block.getBaseBlock().getBlockType().getId();
+        String typeId = block.getBaseBlock().getBlockType().id();
         String matName = typeId.replace("minecraft:", "").toUpperCase();
         Material mat = Material.matchMaterial(matName);
         this.blockMaterial = mat != null ? mat : Material.STONE;
